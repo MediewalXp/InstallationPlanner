@@ -21,7 +21,7 @@ button.mode.on{background:var(--accent);border-color:var(--accent);color:#fff}se
 .chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sw{width:14px;height:28px;border-radius:4px}
 .chip b{display:block;font-size:13px}.chip small{color:var(--mute);font-size:11px}
-#frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}#scroller{overflow:auto;max-height:70vh}#canvas{position:relative;width:1400px;height:420px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;touch-action:none}
+#frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}#scroller{overflow:auto;max-height:70vh}#canvas{position:relative;width:2000px;height:900px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;touch-action:none}
 #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);pointer-events:none;text-align:center;padding:20px}
 .cell{position:absolute;border-radius:8px;border:2px solid rgba(0,0,0,.25);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:grab;touch-action:none;user-select:none;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .cell.drag{opacity:.85;z-index:5;cursor:grabbing}
@@ -95,6 +95,36 @@ dialog::backdrop{background:rgba(15,42,58,.4)}
 .ji small{display:block;color:var(--mute)}
 .df{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 #upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;box-shadow:0 6px 20px rgba(15,42,58,.3)}
+#pl{position:absolute;inset:0;pointer-events:none;z-index:1}
+.cell:not(.ghost){z-index:2}
+#scroller{height:min(66vh,640px);max-height:none;overscroll-behavior:contain}
+@media (orientation:landscape) and (max-height:520px){#scroller{height:calc(100vh - 150px)}}
+.wet{stroke-dasharray:6 12;animation:flow .7s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}
+.leak{animation:pulse 1s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+#tres{border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:14px}
+#tres.ok{background:#e6f6ec;color:#14532d;border:1px solid #9ad5b0}#tres.bad{background:#fdeceb;color:#7a1d1d;border:1px solid #f0b4b0}
+#tres ul{margin:6px 0 0 18px;padding:0}
+.cf{display:grid;gap:12px;margin:14px 0}.cf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.cf input[type=color]{height:40px;padding:2px;width:80px}
+#rot{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--ink);color:var(--bg);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+#rot .quiet{color:var(--bg)}
+button,select,input{font-size:clamp(13px,1.1vw + 9px,16px)}
+@media(pointer:coarse) and (min-width:700px){button,select,input{min-height:48px;font-size:16px;padding:12px 20px}.seg button{padding:12px 22px}.chip{padding:14px 18px}}
+@media(max-width:480px){button,select,input{font-size:13px}.seg button{padding:9px 14px}}
+#canvas{background-position:-10px -10px;background-image:radial-gradient(circle,var(--grid) 1.6px,transparent 1.9px)}
+#scroller{background:var(--panel);scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}
+#scroller::-webkit-scrollbar,.palette::-webkit-scrollbar{width:10px;height:10px}
+#scroller::-webkit-scrollbar-track,.palette::-webkit-scrollbar-track{background:var(--line);border-radius:8px}
+#scroller::-webkit-scrollbar-thumb,.palette::-webkit-scrollbar-thumb{background:var(--accent);border-radius:8px;border:2px solid var(--line)}
+.palette{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line);padding-bottom:12px;
+ background:linear-gradient(to right,var(--bg) 30%,transparent) left/28px 100% no-repeat local,linear-gradient(to left,var(--bg) 30%,transparent) right/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(15,42,58,.28),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(15,42,58,.28),transparent) right/12px 100% no-repeat scroll}
+@media (min-width:900px) and (min-height:600px){
+ .wrap{max-width:1320px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 16px;align-items:start}
+ .wrap>*{grid-column:1/-1}
+ #palette{grid-column:1;flex-direction:column;overflow-y:auto;overflow-x:hidden;height:calc(min(66vh,640px) + 2px);padding:0 8px 0 0;
+  background:linear-gradient(var(--bg) 30%,transparent) top/100% 28px no-repeat local,linear-gradient(transparent,var(--bg) 70%) bottom/100% 28px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(15,42,58,.28),transparent) top/100% 12px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(15,42,58,.28),transparent) bottom/100% 12px no-repeat scroll}
+ #palette .chip{width:100%;border-radius:12px}
+ #frame{grid-column:2}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1478a8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Install Planner"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -109,32 +139,35 @@ dialog::backdrop{background:rgba(15,42,58,.4)}
     
     
   </div>
-  <div class="bar" id="tools"><div class="seg"><button class="mode on" data-m="move">Move</button><button class="mode" data-m="pipe">Pipe</button><button class="mode" data-m="erase">Erase</button></div><div class="opts" id="opts" hidden><select id="mat"><option>PVC</option><option>CPVC</option><option>Copper</option><option>PEX</option></select><select id="size"><option value="0.5">1/2 in</option><option value="0.75">3/4 in</option><option value="1" selected>1 in</option><option value="1.25">1-1/4 in</option><option value="1.5">1-1/2 in</option></select><button id="undo" class="quiet">Undo</button></div></div>
+  <div class="bar" id="tools"><div class="seg"><button class="mode on" data-m="move">Move</button><button class="mode" data-m="pipe">Pipe</button><button class="mode" data-m="erase">Erase</button></div><button id="test" class="pri">Test water</button><div class="opts" id="opts" hidden><select id="mat"><option>PVC</option><option>CPVC</option><option>Copper</option><option>PEX</option></select><select id="size"><option value="0.5">1/2 in</option><option value="0.75">3/4 in</option><option value="1" selected>1 in</option><option value="1.25">1-1/4 in</option><option value="1.5">1-1/2 in</option></select><button id="undo" class="quiet">Undo</button></div></div>
+  <div id="tres" hidden></div>
   <div class="palette" id="palette"></div>
-  <div id="frame"><div id="scroller"><div id="zw"><div id="canvas"><svg id="joints" width="1400" height="420"></svg></div></div></div><div id="hint"><div><span id="ht">Drag parts here from the bar above</span><br><button class="pri" id="preset">Load standard system</button></div></div><div id="zc"><button id="zo">−</button><button id="zi">+</button><button id="fit">Fit</button></div></div>
+  <div id="frame"><div id="scroller"><div id="zw"><div id="canvas"><svg id="pl" width="2000" height="900"></svg><svg id="joints" width="2000" height="900"></svg></div></div></div><div id="hint"><div><span id="ht">Drag parts here from the bar above</span><br><button class="pri" id="preset">Load standard system</button></div></div><div id="zc"><button id="zo">−</button><button id="zi">+</button><button id="fit">Fit</button></div></div>
   <div class="list">
     <div class="lh"><h2>Parts list</h2><div><button id="copy" class="quiet">Copy</button><button id="clear" class="quiet">Clear all</button></div></div>
     <table><thead><tr><th>Part</th><th>Notes</th><th class="q">Qty</th></tr></thead><tbody id="rows"></tbody></table>
     <div class="sum" id="sum"></div>
   </div>
 </div>
+<dialog id="cdlg"><div class="dh"><h3>New custom part</h3></div><div class="cf"><label>Name<input id="cn" maxlength="40" placeholder="e.g. Softener tank"></label><label>Color<input id="cc" type="color" value="#1478a8"></label><label>Size<select id="cs"><option value="s">Small</option><option value="m" selected>Medium</option><option value="l">Tall</option><option value="w">Wide</option></select></label><label>Connection points<select id="cp"><option value="lr">Left and right</option><option value="top">Two on top</option><option value="l">Left only</option><option value="r">Right only</option><option value="none">None</option></select></label></div><div class="df"><button id="ca" class="pri">Add part</button><button id="cx" class="quiet">Cancel</button></div></dialog>
+<div id="rot" hidden>Rotate your phone sideways for the best view <button id="rx" class="quiet">Dismiss</button></div>
 <dialog id="dlg"><div class="dh"><h3>Saved jobs</h3><button id="dx" class="quiet">Close</button></div><div id="jl"></div><div class="df"><button id="jnew">New job</button><button id="jexp">Export all</button><button id="jimp">Import</button><input type="file" id="jf" accept=".json,application/json" hidden></div></dialog>
 <button id="upd" class="pri" hidden>Update ready. Tap to refresh</button>
 <script>
 // Edit this list to add or rename parts. w/h are canvas pixels.
 const PARTS=[
- {id:'bracket',name:'Stainless Steel Bracket',sub:'Mounts all housings',color:'#7a8d9b',w:360,h:34},
- {id:'inlet',name:'Inlet (Main Line)',sub:'Water in',color:'#1478a8',w:90,h:70},
- {id:'sed',name:'Sediment Filter',sub:'1 micron',color:'#a8803c',w:100,h:150},
- {id:'carb',name:'Carbon Filter',sub:'Chlorine, chloramine, VOCs',color:'#3f5563',w:100,h:150},
- {id:'combo',name:'Combo Filter',sub:'Fluoride + ammonia + alpha',color:'#7487b8',w:100,h:150},
- {id:'ultra',name:'Ultra-Filter',sub:'Sub-micron, viruses',color:'#3a9fc9',w:100,h:150},
- {id:'block',name:'Block Carbon Filter',sub:'VOCs, pesticides',color:'#2f8070',w:100,h:150},
- {id:'outlet',name:'Outlet (To House)',sub:'Filtered water',color:'#2aa3a3',w:90,h:70},
- {id:'pump',name:'Booster Pump',sub:'Pressure',color:'#d6804f',w:110,h:90},
- {id:'desc',name:'Pipe Descaler',sub:'Optional',color:'#9a78b8',w:90,h:90},
- {id:'valve',name:'Ball Valve',sub:'Shutoff',color:'#9a8530',w:60,h:50},
- {id:'union',name:'Union',sub:'Service joint',color:'#7f9a47',w:60,h:50}
+ {id:'bracket',name:'Stainless Steel Bracket',sub:'Mounts all housings',color:'#7a8d9b',w:360,h:40},
+ {id:'inlet',name:'Inlet (Main Line)',sub:'Water in',color:'#1478a8',w:100,h:80},
+ {id:'sed',name:'Sediment Filter',sub:'1 micron',color:'#a8803c',w:120,h:160},
+ {id:'carb',name:'Carbon Filter',sub:'Chlorine, chloramine, VOCs',color:'#3f5563',w:120,h:160},
+ {id:'combo',name:'Combo Filter',sub:'Fluoride + ammonia + alpha',color:'#7487b8',w:120,h:160},
+ {id:'ultra',name:'Ultra-Filter',sub:'Sub-micron, viruses',color:'#3a9fc9',w:120,h:160},
+ {id:'block',name:'Block Carbon Filter',sub:'VOCs, pesticides',color:'#2f8070',w:120,h:160},
+ {id:'outlet',name:'Outlet (To House)',sub:'Filtered water',color:'#2aa3a3',w:100,h:80},
+ {id:'pump',name:'Booster Pump',sub:'Pressure',color:'#d6804f',w:120,h:80},
+ {id:'desc',name:'Pipe Descaler',sub:'Optional',color:'#9a78b8',w:100,h:80},
+ {id:'valve',name:'Ball Valve',sub:'Shutoff',color:'#9a8530',w:60,h:40},
+ {id:'union',name:'Union',sub:'Service joint',color:'#7f9a47',w:60,h:40}
 ];
 const byId=Object.fromEntries(PARTS.map(p=>[p.id,p]));
 const cv=document.getElementById('canvas'),svg=document.getElementById('joints');
@@ -142,7 +175,7 @@ let cells=[],uid=0,T=16;
 
 // palette
 const pal=document.getElementById('palette');
-PARTS.forEach(p=>{
+function addChip(p){
   const c=document.createElement('div');c.className='chip';
   c.innerHTML='<span class="sw" style="background:'+p.color+'"></span><span><b>'+p.name+'</b><small>'+p.sub+'</small></span>';
   c.addEventListener('pointerdown',e=>{
@@ -155,7 +188,8 @@ PARTS.forEach(p=>{
     c.addEventListener('pointermove',m);c.addEventListener('pointerup',cancel);c.addEventListener('pointercancel',cancel);
   });
   pal.appendChild(c);
-});
+}
+PARTS.forEach(addChip);
 function startFromPalette(e,p){
   e.preventDefault();
   dragging=true;const g=document.createElement('div');g.className='ghost cell';
@@ -198,8 +232,8 @@ function doSnap(c){
     [o.x+o.w,o.x-c.w,o.x].forEach(k=>{const e=Math.abs(k-c.x);if(e<dx){dx=e;sx=k}});
     [o.y+o.h,o.y-c.h,o.y].forEach(k=>{const e=Math.abs(k-c.y);if(e<dy){dy=e;sy=k}});
   });
-  c.x=sx!==null?sx:Math.round(c.x/10)*10;
-  c.y=sy!==null?sy:Math.round(c.y/10)*10;
+  c.x=sx!==null?sx:Math.round(c.x/20)*20;
+  c.y=sy!==null?sy:Math.round(c.y/20)*20;
 }
 function dragCell(e,c){
   if(e.target.classList.contains('x')||mode!=='move')return;
@@ -225,7 +259,7 @@ function links(){
   return out;
 }
 function drawJoints(){
-  svg.innerHTML=render();
+  svg.innerHTML=render();$('pl').innerHTML=renderPipes();
 }
 function refresh(){
   drawJoints();
@@ -244,11 +278,16 @@ document.getElementById('copy').onclick=()=>{
 };
 document.getElementById('preset').onclick=()=>{
   document.getElementById('clear').click();
-  const seq=['inlet','sed','carb','carb','combo','ultra','block','outlet'];
-  let x=10;const y=60;
-  seq.forEach(id=>{const p=byId[id];addCell(id,x,id==='inlet'||id==='outlet'?y+40:y,false);x+=p.w});
-  addCell('bracket',10,y+150,false);
-  refresh();
+  const Y=360,A=280,P=(a,b,c,d)=>pipes.push({id:++pidc,x1:a,y1:b,x2:c,y2:d,mat:'PVC',size:1});
+  const seq=['sed','carb','carb','combo','ultra','block'];
+  addCell('inlet',40,A-40,false);
+  seq.forEach((id,i)=>addCell(id,220+120*i,Y,false));
+  addCell('bracket',220,Y+160,false);addCell('bracket',580,Y+160,false);
+  addCell('outlet',1000,A-40,false);
+  P(140,A,260,A);P(260,A,260,Y);
+  for(let i=0;i<5;i++){const o=300+120*i,n=380+120*i;P(o,Y,o,A);P(o,A,n,A);P(n,A,n,Y)}
+  P(900,Y,900,A);P(900,A,1000,A);
+  refresh();fit();
 };
 // ---- Pipes ----
 let pipes=[],mode='move',draft=null,pidc=0;
@@ -262,10 +301,11 @@ $('undo').onclick=()=>{pipes.pop();refresh()};
 ['mat','size'].forEach(i=>$(i).onchange=refresh);
 function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/zoom,(e.clientY-r.top)/zoom]}
 function targets(){const t=[];pipes.forEach(p=>t.push([p.x1,p.y1],[p.x2,p.y2]));cells.forEach(c=>ports(c).forEach(q=>t.push(q)));return t}
-function snapPt(x,y){let b=null,d=(COARSE?36:15)/zoom;targets().forEach(t=>{const e=Math.hypot(t[0]-x,t[1]-y);if(e<d){d=e;b=t}});return b?[Math.round(b[0]),Math.round(b[1])]:[Math.round(x/10)*10,Math.round(y/10)*10]}
+function snapPt(x,y){let b=null,d=(COARSE?36:15)/zoom;targets().forEach(t=>{const e=Math.hypot(t[0]-x,t[1]-y);if(e<d){d=e;b=t}});return b?[Math.round(b[0]),Math.round(b[1])]:[Math.round(x/20)*20,Math.round(y/20)*20]}
 function dseg(p,x,y){const cx=Math.max(Math.min(p.x1,p.x2),Math.min(Math.max(p.x1,p.x2),x)),cy=Math.max(Math.min(p.y1,p.y2),Math.min(Math.max(p.y1,p.y2),y));return Math.hypot(x-cx,y-cy)}
 cv.addEventListener('pointerdown',e=>{
-  if(mode==='move'||gesture)return;
+  if(gesture)return;
+  if(mode==='move'){if(e.target===cv){pan={x:e.clientX,y:e.clientY,l:SCR.scrollLeft,t:SCR.scrollTop};cv.setPointerCapture(e.pointerId)}return}
   if(mode==='pan'){pan={x:e.clientX,y:e.clientY,l:SCR.scrollLeft,t:SCR.scrollTop};cv.setPointerCapture(e.pointerId);return}
   const[x,y]=pt(e);
   if(mode==='erase'){const i=pipes.findIndex(p=>dseg(p,x,y)<(COARSE?24:10)/zoom);if(i>=0){pipes.splice(i,1);refresh()}return}
@@ -280,7 +320,7 @@ cv.addEventListener('pointermove',e=>{
 });
 cv.addEventListener('pointerup',()=>{pan=null;
   if(!draft)return;
-  if(Math.abs(draft.x2-draft.x1)+Math.abs(draft.y2-draft.y1)>=10)pipes.push({id:++pidc,...draft,mat:$('mat').value,size:+$('size').value});
+  if(Math.abs(draft.x2-draft.x1)+Math.abs(draft.y2-draft.y1)>=20)pipes.push({id:++pidc,...draft,mat:$('mat').value,size:+$('size').value});
   draft=null;refresh();
 });
 function onSeg(q,x,y){
@@ -288,24 +328,6 @@ function onSeg(q,x,y){
   return Math.abs(x-q.x1)<1&&y>Math.min(q.y1,q.y2)+1&&y<Math.max(q.y1,q.y2)-1;
 }
 // Finds elbows, couplings, tees, crosses and adapters from where pipes meet.
-function analyze(){
-  const nodes={};
-  pipes.forEach(p=>{[[p.x1,p.y1],[p.x2,p.y2]].forEach((q,i)=>{
-    const k=q[0]+','+q[1];(nodes[k]=nodes[k]||{x:q[0],y:q[1],ends:[]}).ends.push({p,dx:Math.sign((i?p.x1:p.x2)-q[0]),dy:Math.sign((i?p.y1:p.y2)-q[1])});
-  })});
-  const fit={},dots=[],add=l=>fit[l]=(fit[l]||0)+1,tag=p=>p.mat+' '+FR[p.size];
-  Object.values(nodes).forEach(n=>{
-    const inter=pipes.filter(q=>!n.ends.some(e=>e.p===q)&&onSeg(q,n.x,n.y));
-    const deg=n.ends.length+2*inter.length,ref=n.ends.length?n.ends[0].p:inter[0];
-    const sizes=new Set(n.ends.map(e=>e.p.size).concat(inter.map(q=>q.size)));
-    let t=null;
-    if(deg===2&&n.ends.length===2){const[a,b]=n.ends;t=(a.dx*b.dx+a.dy*b.dy===-1)?'coupling':'elbow'}
-    else if(deg===3)t='tee';else if(deg===4)t='cross';
-    if(t){add(tag(ref)+' '+t);dots.push([n.x,n.y]);if(sizes.size>1)add('Reducer or bushing (pipe sizes differ at a joint)')}
-    n.ends.forEach(e=>{if(cells.some(c=>ports(c).some(q=>Math.hypot(q[0]-n.x,q[1]-n.y)<8)))add(tag(e.p)+' male adapter')});
-  });
-  return{fit,dots};
-}
 function shopping(){
   const g={};pipes.forEach(p=>{const k=p.mat+'|'+p.size;g[k]=(g[k]||0)+(Math.abs(p.x2-p.x1)+Math.abs(p.y2-p.y1))/sc()});
   let rows='',text=[],ft=0;
@@ -319,33 +341,19 @@ function shopping(){
   fk.forEach(l=>{rows+=`<tr><td>${l}</td><td></td><td class='q'>${a.fit[l]}</td></tr>`;text.push(a.fit[l]+' x '+l)});
   return{rows,text,ft};
 }
-function render(){
-  let s='';
-  const all=draft?pipes.concat([{...draft,mat:$('mat').value,size:+$('size').value,d:1}]):pipes;
-  const L=(p,w,c)=>`<line x1='${p.x1}' y1='${p.y1}' x2='${p.x2}' y2='${p.y2}' stroke='${c}' stroke-width='${w}' stroke-linecap='round' opacity='${p.d?0.6:1}'/>`;
-  all.forEach(p=>s+=L(p,7+p.size*4,'#4a6577'));
-  all.forEach(p=>s+=L(p,4+p.size*4,COL[p.mat]));
-  analyze().dots.forEach(d=>s+=`<circle cx='${d[0]}' cy='${d[1]}' r='9' fill='none' stroke='#e8a317' stroke-width='3'/>`);
-  pipes.forEach(p=>{const mx=(p.x1+p.x2)/2,my=(p.y1+p.y2)/2,t=fmt((Math.abs(p.x2-p.x1)+Math.abs(p.y2-p.y1))/sc()),w=t.length*7+12,hz=p.y1===p.y2,cx=hz?mx:mx+14+w/2,cy=hz?my-17:my;s+=`<rect x='${cx-w/2}' y='${cy-9}' width='${w}' height='18' rx='9' fill='#fff' stroke='#cddbe3'/><text x='${cx}' y='${cy+4}' text-anchor='middle' font-size='11' font-weight='600' fill='#0f2a3a'>${t}</text>`});
-  s+=`<path d='M20 396h40M20 390v12M60 390v12' stroke='#6b8190' stroke-width='2' fill='none'/><text x='68' y='400' font-size='11' fill='#6b8190'>1 ft</text>`;
-  cells.forEach(c=>ports(c).forEach(q=>{const on=pipes.some(p=>Math.hypot(p.x1-q[0],p.y1-q[1])<8||Math.hypot(p.x2-q[0],p.y2-q[1])<8);s+=`<circle cx='${q[0]}' cy='${q[1]}' r='${mode==='move'?6:9}' fill='${on?'#2fa84f':'#fff'}' stroke='${on?'#1d7a37':'#1478a8'}' stroke-width='3'/>`}));
-  links().forEach(l=>s+=`<circle cx='${l[2]}' cy='${l[3]}' r='6' fill='#fff' stroke='#1478a8' stroke-width='3'/>`);
-  if(draft){const f=(Math.abs(draft.x2-draft.x1)+Math.abs(draft.y2-draft.y1))/sc();s+=`<text x='${(draft.x1+draft.x2)/2+8}' y='${(draft.y1+draft.y2)/2-8}' font-size='13' font-weight='600' fill='#1478a8'>${fmt(f)}</text>`}
-  return s;
-}
 // ---- Connection nodes (ports) on parts: [fraction across, fraction down] ----
 const PORTS={
-  sed:[[.25,0],[.75,0]],carb:[[.25,0],[.75,0]],combo:[[.25,0],[.75,0]],ultra:[[.25,0],[.75,0]],block:[[.25,0],[.75,0]],
+  sed:[[.5,0,-20,0],[.5,0,20,0]],carb:[[.5,0,-20,0],[.5,0,20,0]],combo:[[.5,0,-20,0],[.5,0,20,0]],ultra:[[.5,0,-20,0],[.5,0,20,0]],block:[[.5,0,-20,0],[.5,0,20,0]],
   inlet:[[1,.5]],outlet:[[0,.5]],pump:[[0,.5],[1,.5]],desc:[[0,.5],[1,.5]],valve:[[0,.5],[1,.5]],union:[[0,.5],[1,.5]]
 };
-const ports=c=>(PORTS[c.pid]||[]).map(q=>[Math.round(c.x+q[0]*c.w),Math.round(c.y+q[1]*c.h)]);
+const ports=c=>(PORTS[c.pid]||[]).map(q=>[Math.round(c.x+q[0]*c.w+(q[2]||0)),Math.round(c.y+q[1]*c.h+(q[3]||0))]);
 // ---- Zoom, pan and touch gestures ----
 let zoom=1,gesture=false,dragging=false,pan=null,g0=null;
 const COARSE=matchMedia('(pointer:coarse)').matches,SCR=$('scroller'),ZW=$('zw'),ptrs=new Map();
-function setZoom(z){zoom=Math.max(0.25,Math.min(2,z));cv.style.transform='scale('+zoom+')';ZW.style.width=1400*zoom+'px';ZW.style.height=420*zoom+'px'}
+function setZoom(z){const lo=Math.max(SCR.clientWidth/2000,SCR.clientHeight/900,0.1);zoom=Math.max(lo,Math.min(2,z));cv.style.transform='scale('+zoom+')';ZW.style.width=2000*zoom+'px';ZW.style.height=900*zoom+'px'}
 function zoomBy(f){const r=SCR.getBoundingClientRect(),cx=(SCR.scrollLeft+r.width/2)/zoom,cy=(SCR.scrollTop+r.height/2)/zoom;setZoom(zoom*f);SCR.scrollLeft=cx*zoom-r.width/2;SCR.scrollTop=cy*zoom-r.height/2}
 function fit(){
-  let x0=0,y0=0,x1=1400,y1=420;const b=[];
+  let x0=0,y0=0,x1=2000,y1=900;const b=[];
   cells.forEach(c=>b.push([c.x,c.y],[c.x+c.w,c.y+c.h]));pipes.forEach(p=>b.push([p.x1,p.y1],[p.x2,p.y2]));
   if(b.length){x0=Math.min(...b.map(q=>q[0]))-30;y0=Math.min(...b.map(q=>q[1]))-30;x1=Math.max(...b.map(q=>q[0]))+30;y1=Math.max(...b.map(q=>q[1]))+30}
   setZoom(Math.min(SCR.clientWidth/(x1-x0),innerHeight*0.6/(y1-y0)));
@@ -373,6 +381,113 @@ window.addEventListener('touchmove',e=>{if(dragging&&e.cancelable)e.preventDefau
 setZoom(1);
 if(COARSE){$('ht').textContent='Press and hold a part above, then drag it here. Pinch to zoom, two fingers to move around.';fit()}
 refresh();
+// ---- Pipes under parts, fittings badges, water test, custom parts ----
+var TS=null,tt=null;
+var FB={elbow:['L','#f2a516'],tee:['TS','#ef6c2b'],cross:['+','#d94f6b'],coupling:['=','#8a9bb0']};
+function analyze(){
+  const nodes={};
+  pipes.forEach(p=>{[[p.x1,p.y1],[p.x2,p.y2]].forEach((q,i)=>{
+    const k=q[0]+','+q[1];(nodes[k]=nodes[k]||{x:q[0],y:q[1],ends:[]}).ends.push({p,dx:Math.sign((i?p.x1:p.x2)-q[0]),dy:Math.sign((i?p.y1:p.y2)-q[1])});
+  })});
+  const fit={},dots=[],add=l=>fit[l]=(fit[l]||0)+1,tag=p=>p.mat+' '+FR[p.size];
+  Object.values(nodes).forEach(n=>{
+    const inter=pipes.filter(q=>!n.ends.some(e=>e.p===q)&&onSeg(q,n.x,n.y));
+    const deg=n.ends.length+2*inter.length,ref=n.ends.length?n.ends[0].p:inter[0];
+    const sizes=new Set(n.ends.map(e=>e.p.size).concat(inter.map(q=>q.size)));
+    let t=null;
+    if(deg===2&&n.ends.length===2){const[a,b]=n.ends;t=(a.dx*b.dx+a.dy*b.dy===-1)?'coupling':'elbow'}
+    else if(deg===3)t='tee';else if(deg===4)t='cross';
+    if(t){add(tag(ref)+' '+t);dots.push([n.x,n.y,t]);if(sizes.size>1)add('Reducer or bushing (pipe sizes differ at a joint)')}
+    n.ends.forEach(e=>{if(cells.some(c=>ports(c).some(q=>Math.hypot(q[0]-n.x,q[1]-n.y)<8)))add(tag(e.p)+' male adapter')});
+  });
+  return{fit,dots};
+}
+var LN=(p,w,c,x)=>`<line x1='${p.x1}' y1='${p.y1}' x2='${p.x2}' y2='${p.y2}' stroke='${c}' stroke-width='${w}' stroke-linecap='round' opacity='${p.d?0.6:1}' ${x||''}/>`;
+// pipes live on their own layer UNDER the parts
+function renderPipes(){
+  let s='';
+  const all=draft?pipes.concat([{...draft,mat:$('mat').value,size:+$('size').value,d:1}]):pipes;
+  all.forEach(p=>s+=LN(p,7+p.size*4,'#4a6577'));
+  all.forEach(p=>s+=LN(p,4+p.size*4,COL[p.mat]));
+  if(TS)TS.edges.forEach(e=>{if(e.d<=TS.level)s+=LN(e,2+e.p.size*3,'#27a9e1',"class='wet'")});
+  return s;
+}
+// labels, fittings, connection nodes and leaks sit on top
+function render(){
+  let s='';
+  pipes.forEach(p=>{const mx=(p.x1+p.x2)/2,my=(p.y1+p.y2)/2,t=fmt((Math.abs(p.x2-p.x1)+Math.abs(p.y2-p.y1))/sc()),w=t.length*7+12,hz=p.y1===p.y2,cx=hz?mx:mx+14+w/2,cy=hz?my-17:my;s+=`<rect x='${cx-w/2}' y='${cy-9}' width='${w}' height='18' rx='9' fill='#fff' stroke='#cddbe3'/><text x='${cx}' y='${cy+4}' text-anchor='middle' font-size='11' font-weight='600' fill='#0f2a3a'>${t}</text>`});
+  s+=`<path d='M20 876h40M20 870v12M60 870v12' stroke='#6b8190' stroke-width='2' fill='none'/><text x='68' y='880' font-size='11' fill='#6b8190'>1 ft</text>`;
+  analyze().dots.forEach(d=>{const f=FB[d[2]];s+=`<rect x='${d[0]-12}' y='${d[1]-12}' width='24' height='24' rx='7' fill='${f[1]}' stroke='#fff' stroke-width='2.5'/><text x='${d[0]}' y='${d[1]+5}' text-anchor='middle' font-size='14' font-weight='700' fill='#fff'>${f[0]}</text>`});
+  cells.forEach(c=>ports(c).forEach(q=>{const on=pipes.some(p=>Math.hypot(p.x1-q[0],p.y1-q[1])<8||Math.hypot(p.x2-q[0],p.y2-q[1])<8);s+=`<circle cx='${q[0]}' cy='${q[1]}' r='${mode==='move'?6:9}' fill='${on?'#2fa84f':'#fff'}' stroke='${on?'#1d7a37':'#1478a8'}' stroke-width='3'/>`}));
+  links().forEach(l=>s+=`<circle cx='${l[2]}' cy='${l[3]}' r='6' fill='#fff' stroke='#1478a8' stroke-width='3'/>`);
+  if(TS)TS.leaks.forEach(l=>{if(l.d<=TS.level)s+=`<circle class='leak' cx='${l.x}' cy='${l.y}' r='9' fill='#e5484d'/><circle cx='${l.x}' cy='${l.y}' r='6' fill='#e5484d' stroke='#fff' stroke-width='2'/>`});
+  if(draft){const f=(Math.abs(draft.x2-draft.x1)+Math.abs(draft.y2-draft.y1))/sc();s+=`<text x='${(draft.x1+draft.x2)/2+8}' y='${(draft.y1+draft.y2)/2-8}' font-size='13' font-weight='600' fill='#1478a8'>${fmt(f)}</text>`}
+  return s;
+}
+// ---- water test ----
+function graph(){
+  const adj={},portCell={};
+  cells.forEach(c=>ports(c).forEach(q=>portCell[q[0]+','+q[1]]=c));
+  const key=(x,y)=>{x=Math.round(x);y=Math.round(y);for(const k in portCell){const[a,b]=k.split(',').map(Number);if(Math.hypot(a-x,b-y)<8)return k}return x+','+y};
+  const link=(a,b,e)=>{e.a=a;e.b=b;(adj[a]=adj[a]||[]).push(e);(adj[b]=adj[b]||[]).push(e)};
+  pipes.forEach(p=>{
+    const pts=[[p.x1,p.y1],[p.x2,p.y2]];
+    pipes.forEach(q=>{if(q!==p)[[q.x1,q.y1],[q.x2,q.y2]].forEach(e=>{if(onSeg(p,e[0],e[1]))pts.push(e)})});
+    pts.sort((a,b)=>(a[0]-b[0])||(a[1]-b[1]));
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(a[0]===b[0]&&a[1]===b[1])continue;link(key(a[0],a[1]),key(b[0],b[1]),{p,x1:a[0],y1:a[1],x2:b[0],y2:b[1]})}
+  });
+  cells.forEach(c=>{const ks=ports(c).map(q=>q[0]+','+q[1]);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++)link(ks[i],ks[j],{})});
+  return{adj,portCell};
+}
+function stopTest(){clearInterval(tt);TS=null;$('tres').hidden=true}
+function showRes(ok,notes){const r=$('tres');r.hidden=false;r.className=ok?'ok':'bad';r.innerHTML='<b>'+(ok?'Looks good: water reaches the outlet and no leaks were found.':'Problems found')+'</b>'+(notes.length?'<ul>'+[...new Set(notes)].map(n=>'<li>'+n+'</li>').join('')+'</ul>':'')}
+function runTest(){
+  stopTest();
+  const src=cells.filter(c=>c.pid==='inlet');
+  if(!src.length){showRes(false,['Add an Inlet part first so there is a water source.']);return}
+  const g=graph(),dist={},q=[],edges=[],leaks=[],notes=[];
+  src.forEach(c=>ports(c).forEach(p=>{const k=p[0]+','+p[1];dist[k]=0;q.push(k)}));
+  while(q.length){const k=q.shift();(g.adj[k]||[]).forEach(e=>{const o=e.a===k?e.b:e.a;if(dist[o]===undefined){dist[o]=dist[k]+1;q.push(o)}if(e.p&&!e.seen){e.seen=1;e.d=dist[k];edges.push(e)}})}
+  Object.keys(dist).forEach(k=>{
+    const[x,y]=k.split(',').map(Number),real=(g.adj[k]||[]).filter(e=>e.p),cell=g.portCell[k];
+    if(cell){if(!real.length&&cell.pid!=='inlet'&&cell.pid!=='outlet'){leaks.push({x,y,d:dist[k]});notes.push('Open connection on the '+byId[cell.pid].name+': connect a pipe to it.')}}
+    else if(real.length===1){leaks.push({x,y,d:dist[k]});notes.push('Open pipe end ('+real[0].p.mat+' '+FR[real[0].p.size]+'): cap it or connect it.')}
+    const mats=new Set(real.map(e=>e.p.mat));if(mats.size>1)notes.push('Different pipe materials meet ('+[...mats].join(' and ')+'): use the correct transition fitting.');
+  });
+  const reach=cells.some(c=>c.pid==='outlet'&&ports(c).some(p=>dist[p[0]+','+p[1]]!==undefined));
+  if(!reach)notes.unshift('Water does not reach the Outlet. Check for a gap or a missing pipe.');
+  const lost=pipes.filter(p=>!edges.some(e=>e.p===p)).length;
+  if(lost)notes.push(lost+' pipe run'+(lost>1?'s are':' is')+' not connected to the water line.');
+  const max=Math.max(0,...edges.map(e=>e.d),...leaks.map(l=>l.d));
+  TS={edges,leaks,level:0};drawJoints();
+  tt=setInterval(()=>{TS.level++;drawJoints();if(TS.level>max+1){clearInterval(tt);showRes(reach&&!leaks.length&&!notes.length,notes)}},150);
+}
+$('test').onclick=runTest;
+{const _r2=refresh;refresh=function(){stopTest();_r2()}}
+// ---- custom parts (stored with each job) ----
+let customs=[];
+const PT={lr:[[0,.5],[1,.5]],top:[[.5,0,-20,0],[.5,0,20,0]],l:[[0,.5]],r:[[1,.5]],none:[]},SZ={s:[80,80],m:[120,120],l:[120,160],w:[160,80]};
+function regCustom(d){const z=SZ[d.size]||SZ.m,p={id:d.id,name:d.name,sub:'Custom',color:d.color,w:z[0],h:z[1],custom:1};PARTS.push(p);byId[p.id]=p;PORTS[p.id]=PT[d.ports]||[];addChip(p);pal.lastElementChild.dataset.c=p.id;pal.appendChild($('addc'))}
+function setCustom(list){
+  PARTS.filter(p=>p.custom).forEach(p=>{PARTS.splice(PARTS.indexOf(p),1);delete byId[p.id];delete PORTS[p.id]});
+  pal.querySelectorAll('.chip[data-c]').forEach(c=>c.remove());customs=[];
+  (list||[]).forEach(d=>{customs.push(d);regCustom(d)});
+}
+{const a=document.createElement('div');a.className='chip';a.id='addc';a.style.borderStyle='dashed';a.innerHTML='<b>+ Custom part</b>';a.onclick=()=>{$('cn').value='';$('cdlg').showModal()};pal.appendChild(a)}
+$('cx').onclick=()=>$('cdlg').close();
+$('ca').onclick=()=>{
+  const name=$('cn').value.trim();if(!name){$('cn').focus();return}
+  const d={id:'c'+Date.now().toString(36),name,color:$('cc').value,size:$('cs').value,ports:$('cp').value};
+  customs.push(d);regCustom(d);$('cdlg').close();refresh();
+};
+// ---- canvas navigation ----
+function zoomAt(cx,cy,f){const r=SCR.getBoundingClientRect(),x=(SCR.scrollLeft+cx-r.left)/zoom,y=(SCR.scrollTop+cy-r.top)/zoom;setZoom(zoom*f);SCR.scrollLeft=x*zoom-(cx-r.left);SCR.scrollTop=y*zoom-(cy-r.top)}
+SCR.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.1:0.9)},{passive:false});
+// ---- landscape hint / lock ----
+try{if(matchMedia('(display-mode: standalone)').matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+const rotMq=matchMedia('(orientation: portrait) and (max-width: 700px) and (pointer: coarse)');
+let rotOff=false;const rotChk=()=>{$('rot').hidden=rotOff||!rotMq.matches};
+$('rx').onclick=()=>{rotOff=true;rotChk()};rotMq.addEventListener&&rotMq.addEventListener('change',rotChk);rotChk();
 // ---- Saved jobs, autosave, install and updates ----
 const KEY='mcf-planner-v1';
 let store,cur=null,restoring=false,tm;
@@ -381,9 +496,9 @@ store=store&&store.jobs?store:{jobs:{},draft:null,cur:null};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){flash('Could not save: storage is full or blocked');return false}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ft;function flash(m){$('st').textContent=m;clearTimeout(ft);ft=setTimeout(()=>$('st').textContent='',2500)}
-const snap=()=>({cells:cells.map(c=>({pid:c.pid,x:c.x,y:c.y})),pipes:pipes.map(p=>({x1:p.x1,y1:p.y1,x2:p.x2,y2:p.y2,mat:p.mat,size:p.size}))});
+const snap=()=>({custom:customs,cells:cells.map(c=>({pid:c.pid,x:c.x,y:c.y})),pipes:pipes.map(p=>({x1:p.x1,y1:p.y1,x2:p.x2,y2:p.y2,mat:p.mat,size:p.size}))});
 function restore(d){
-  restoring=true;cells.slice().forEach(c=>c.el.remove());cells=[];pipes=[];
+  restoring=true;setCustom(d&&d.custom);cells.slice().forEach(c=>c.el.remove());cells=[];pipes=[];
   ((d&&d.cells)||[]).forEach(c=>{if(byId[c.pid])addCell(c.pid,c.x,c.y,false)});
   ((d&&d.pipes)||[]).forEach(p=>pipes.push({id:++pidc,x1:p.x1,y1:p.y1,x2:p.x2,y2:p.y2,mat:p.mat,size:p.size}));
   restoring=false;refresh();fit();

@@ -1,6 +1,6 @@
 // Bump VERSION when you want already-open apps to show the "Update ready" button.
 // Normal page changes reach people automatically the next time they open the app online.
-const VERSION='1.0.0',CACHE='mcf-planner-'+VERSION;
+const VERSION='1.2.0',CACHE='mcf-planner-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))));
